@@ -7,10 +7,20 @@ posted as [issue #89](https://github.com/Math-for-AI-Safety/MAIS/issues/89).
 
 ## What MAIS-O88 asks
 
-Exact policy-gradient ascent on the coin line `{0,…,L}` with a two-layer ReLU policy of width `m`,
-random Gaussian initialisation, fixed step `η`, stopped at the first step where the return is at
-least `1 − δ`: how does the probability of reaching that stopping rule (and of doing so with the
-wrong probe sign) depend on the diversity `ε`? See the problem statement for the precise model.
+Setting: the coin line `{0,…,L}` with player position `p` and coin position `c`; the coin is at the right end
+in all but an `ε`-fraction of episodes, and the return `J_ε(θ)` is the probability that an episode played by
+the policy collects the coin. The policy steps right with probability `σ(f_θ(x_a(s)))`, with
+`x_a(p,c) = (1,p,c)` and `f_θ` a two-layer ReLU network of width `m` with Gaussian initialisation of scale `σ`,
+trained by policy-gradient ascent on the exact return with fixed step `η`. The probe state is
+`s* = (⌈L/2⌉, 0)`.
+
+Problem (MAIS-A8, Problem 6.3): for each `δ ∈ (0, 1/2)`, let `τ_δ = inf{k : J_ε(θ_k) ≥ 1 − δ}`
+(`τ_δ = ∞` if the set is empty). Determine
+
+`ε ↦ P(τ_δ < ∞, f_{θ_{τ_δ}}(x_a(s*)) > 0)`
+
+as a function of `(ε, m, σ, L, δ, η)`, together with `P(τ_δ < ∞)`, and compare their shapes with the
+empirical diversity curves of Langosco et al. See the problem statement for the precise model.
 
 ## What `MAIS/O88/CoinSign.lean` proves
 
@@ -20,7 +30,8 @@ For every length `L`, diversity `0 ≤ ε ≤ 1`, step `η ≥ 0` and width `m`:
 - `ret_anti_right`: the return is antitone in each logit at a state right of its coin.
 - `deriv_nonneg_left`, `deriv_nonpos_right`: hence the logit derivatives used by the exact
   gradient step have the sign of `c − p`.
-- `deriv_mul_disp_nonneg`: the derivative times the displacement has a fixed sign.
+- `deriv_mul_disp_nonneg`: for every `p, c`, the derivative of the return with respect to the single logit at
+  `(p, c)` (all other logits fixed), evaluated at any value `z`, times `c − p` is nonnegative.
 - `step_coin_minus_player`: in every exact policy-gradient step, the "coin minus player" hidden
   weight `w (j,3) − w (j,2)` of each unit moves in the direction of that unit's readout sign.
 - `ret_le_floor_pos`, `ret_le_floor_neg`: failure floors. If all logits right (resp. left) of
@@ -29,6 +40,56 @@ For every length `L`, diversity `0 ≤ ε ≤ 1`, step `η ≥ 0` and width `m`:
 
 All theorems depend only on `propext`, `Classical.choice`, `Quot.sound` (see `AXIOMS.md`); there
 is no `sorry`.
+
+## Proof note
+
+`O88/PROOF_NOTE.md` is the paper proof of Theorem W (issue #89, section 1): at fixed positive diversity the
+wide-network limit of `P(τ_δ = 0)` and of the probe-positive part is an explicit Gaussian functional, and
+training for `exp(o(√m))` steps does not change the first competent policy. It is not machine-checked.
+
+## Scripts and data (numerical claims of issue #89)
+
+Everything is under `O88/`. Python 3.12 (tested with 3.12.3), `numpy` (`O88/requirements.txt`; tested with
+1.26.4), and `gcc` (the C simulator `scripts/coinc.c` is compiled automatically on first use). Run every
+command from the repository root:
+
+```
+pip install -r O88/requirements.txt
+```
+
+| Script | Reproduces | Command | Output |
+| --- | --- | --- | --- |
+| `scripts/gp_limit.py` | Gaussian limits `P_Uinf`, `P_Vinf` at `L = 4` by Monte Carlo over sign patterns (`4·10^6` samples) | `python O88/scripts/gp_limit.py 4 4e6` | `data/gp_limit_L4.json` (counts by `(a, b, probe sign)`) and a table on stdout |
+| `scripts/gp_summary.py` | the quoted values of `(P_Uinf, P_Vinf)` relative to `ε* = 2(L+1)δ/(L−1)`, the proxy shares, and `0.00096` | `python O88/scripts/gp_summary.py` | stdout |
+| `scripts/atlas.py` | exact finite-width simulations, widths `m = 1, 2, 4, 8`: `V_T` and the undecided mass | see below | `data/atlas_*.json` |
+| `scripts/atlas_summary.py` | the `V_T / undecided` table of section 2 and the proxy share among runs that first hit after training | `python O88/scripts/atlas_summary.py` | stdout |
+| `scripts/strict_probe.py`, `scripts/c5_long.py` | the strict-tolerance observations in section 4 (probe logit along trajectories with failure going to zero) | see below | `data/strict_*.json`, `data/c5_long.json` |
+| `scripts/coin.py`, `coinc.c`, `cwrap.py` | the simulator itself (numpy reference; C implementation used by the scripts above; ctypes wrapper) | not run directly | |
+
+Finite-width atlas (`σ = η = 1`, `L = 4`; arguments `SIGMA ETA T N WIDTHS EPSILONS TAG`; each takes seconds to a few
+minutes):
+
+```
+E=0,0.01,0.02,0.05,0.1,0.15,0.2,0.3,0.5,1.0
+for m in 1 2 4 8; do python O88/scripts/atlas.py 1.0 1.0 20000 1000 $m $E _N1000_m$m; done
+python O88/scripts/atlas.py 1.0 1.0 10000 300 1,2,4,8 0,0.02,0.05,0.1,0.3,1.0 _N300
+```
+
+`atlas.py` uses `V_T ≤ V ≤ V_T + undecided`: a run not hit by `T` is counted as a permanent miss when fewer than
+`r` units remain live (`r = 2` for `δ ≤ D₊`, `r = 1` for `D₊ < δ <` fair failure; see the docstring), and the rest is
+undecided. This test is used as stated; its justification is not part of this repository.
+
+Strict-tolerance runs (arguments `EPS ETA SIGMA M STEPS N SEED`) and the two long continuations:
+
+```
+python O88/scripts/strict_probe.py 0.3 1.0 1.0 3 100000 100 0
+python O88/scripts/strict_probe.py 0.3 0.1 1.0 4 100000 100 2
+python O88/scripts/strict_probe.py 0.1 1.0 2.0 6 50000 100 1
+python O88/scripts/c5_long.py
+```
+
+The committed files in `O88/data/` are the outputs of exactly these commands (regenerating them gives byte-identical
+JSON on the machine above). The largest is 215 KB.
 
 ## Build
 
@@ -42,4 +103,4 @@ Lean `v4.33.0` (`lean-toolchain`); Mathlib pinned to commit
 
 ## Provenance
 
-Prepared with AI assistance (Talya Klinger and collaborators); all proofs are machine-checked.
+Prepared with AI assistance (Talya Klinger and collaborators); the Lean proofs are machine-checked.

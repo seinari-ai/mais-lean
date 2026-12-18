@@ -45,7 +45,9 @@ is no `sorry`.
 
 `O88/PROOF_NOTE.md` is the paper proof of Theorem W (issue #89, section 1): at fixed positive diversity the
 wide-network limit of `P(τ_δ = 0)` and of the probe-positive part is an explicit Gaussian functional, and
-training for `exp(o(√m))` steps does not change the first competent policy. It is not machine-checked.
+training for `exp(o(√m))` steps does not change the first competent policy. Its last section, "Certified permanent
+misses", proves that the permanent-miss test used by `atlas.py` is sound. The note is not machine-checked; it uses
+the Lean theorems above where they apply and cites them by name.
 
 ## Scripts and data (numerical claims of issue #89)
 
@@ -62,6 +64,7 @@ pip install -r O88/requirements.txt
 | `scripts/gp_limit.py` | Gaussian limits `P_Uinf`, `P_Vinf` at `L = 4` by Monte Carlo over sign patterns (`4·10^6` samples) | `python O88/scripts/gp_limit.py 4 4e6` | `data/gp_limit_L4.json` (counts by `(a, b, probe sign)`) and a table on stdout |
 | `scripts/gp_summary.py` | the quoted values of `(P_Uinf, P_Vinf)` relative to `ε* = 2(L+1)δ/(L−1)`, the proxy shares, and `0.00096` | `python O88/scripts/gp_summary.py` | stdout |
 | `scripts/atlas.py` | exact finite-width simulations, widths `m = 1, 2, 4, 8`: `V_T` and the undecided mass | see below | `data/atlas_*.json` |
+| `scripts/cert_check.py` | the soundness of the certified-permanent-miss test on every committed atlas run (reproduction of the certified fractions, long continuations) | see below | `data/cert_check.json` |
 | `scripts/atlas_summary.py` | the `V_T / undecided` table of section 2 and the proxy share among runs that first hit after training | `python O88/scripts/atlas_summary.py` | stdout |
 | `scripts/strict_probe.py`, `scripts/c5_long.py` | the strict-tolerance observations in section 4 (probe logit along trajectories with failure going to zero) | see below | `data/strict_*.json`, `data/c5_long.json` |
 | `scripts/coin.py`, `coinc.c`, `cwrap.py` | the simulator itself (numpy reference; C implementation used by the scripts above; ctypes wrapper) | not run directly | |
@@ -76,8 +79,17 @@ python O88/scripts/atlas.py 1.0 1.0 10000 300 1,2,4,8 0,0.02,0.05,0.1,0.3,1.0 _N
 ```
 
 `atlas.py` uses `V_T ≤ V ≤ V_T + undecided`: a run not hit by `T` is counted as a permanent miss when fewer than
-`r` units remain live (`r = 2` for `δ ≤ D₊`, `r = 1` for `D₊ < δ <` fair failure; see the docstring), and the rest is
-undecided. This test is used as stated; its justification is not part of this repository.
+`r` units are live at step `T` (a unit is live if its gate is open on some weighted training state; `r = 2` for
+`δ ≤ D₊`, `r = 1` for `D₊ < δ <` fair failure; see the docstring), and the rest is undecided. Section
+"Certified permanent misses" of `O88/PROOF_NOTE.md` proves that this test is sound: a certified run never reaches
+`J ≥ 1 − δ` at any later step, for every width, initialisation and step size (Theorem C there). So the brackets
+are rigorous up to floating-point arithmetic. `scripts/cert_check.py` checks this numerically on every committed
+atlas run: it continues every certified run for `10^5` further steps (none hits) and traces a sample for `2·10^6`
+steps (no dead unit revives). It takes about 25 minutes on one core:
+
+```
+python O88/scripts/cert_check.py 100000 2000000 5
+```
 
 Strict-tolerance runs (arguments `EPS ETA SIGMA M STEPS N SEED`) and the two long continuations:
 

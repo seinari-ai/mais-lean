@@ -29,3 +29,37 @@ are checked by `decide` in the kernel).
 'LatentWitness.five_state' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LatentWitness.refute' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## MAIS-O62
+
+`MAIS/O62/*.lean` (all ten modules, built through `MAIS/O62/O62LowerBound2.lean`): 0 errors, 0 `sorry`, no
+`native_decide`. The build reports 19 linter warnings (unused variables or simp arguments, unused section
+variables, `haveI` → `have` style suggestions, one unused `norm_num`); none affects the statements.
+
+```
+'MAIS.O62LowerBound2.no_fit_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O62LowerBound2.no_fit_general_exactFitP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O62LowerBound2.hmin_ge_three_halves_plus_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O62LowerBound2.not_fits_nine_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O62LowerBound2.hmin_nine_ge_fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O62LowerBound2.not_fits_seven_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O62LowerBound2.hmin_nine_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O62Upper.fitsConst_combine_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O62Upper.fitsConst_saving_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O62Upper.fits_three_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O62Upper.fits_five_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O62Upper.fits_nine_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O62Upper.fits_fifteen_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O62Upper.fits_fifteen_twentyseven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O62Upper.not_exactWidth_two_p_minus_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O62Upper.fits_105_of_fitsConst_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O62.TriStructGen.L0_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O62.TriStructGen.Z2split_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O62.TriStructGen.LH_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O62.LemmaSGen.lemmaS_allGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O62.LemmaSGen.lemmaS_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O62.FitTools.tcl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O62.FitTools.iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O62.LowerBound.no_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O62.Width8Sqrt5.exists_exact_fit_width8_sqrt5' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

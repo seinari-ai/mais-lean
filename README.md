@@ -7,6 +7,7 @@ Lean 4 / Mathlib formalizations accompanying posts on open problems of
 | --- | --- | --- |
 | [MAIS-O88](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O88.md) (issue #89) | `MAIS/O88/CoinSign.lean` | `MAIS.CoinSign.*` |
 | [Issue #18](https://github.com/Math-for-AI-Safety/MAIS/issues/18) (stochastic vs deterministic natural latents) | `MAIS/Issue18/LatentWitness.lean` | `LatentWitness.five_state`, `LatentWitness.refute` |
+| [MAIS-O62](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O62.md) (issue #2) | `MAIS/O62/*.lean` | `MAIS.O62LowerBound2.no_fit_general`, `MAIS.O62Upper.*` |
 
 ## MAIS-O88: sign structure
 
@@ -144,6 +145,46 @@ which the total charge is positive (it vanishes only at two columns whose total 
 shown by exact integer comparisons). Both theorems depend only on `propext`, `Classical.choice`, `Quot.sound`
 (see `AXIOMS.md`); there is no `sorry` and no `native_decide`. The two-bit `(n, m) = (2, 1)` argument in the
 same reply is a paper proof and is not formalized here.
+
+## MAIS-O62: `H_min(p) ≥ (3p+3)/2` for odd `p ≥ 7`, and composite upper bounds
+
+Formalization accompanying the update on [MAIS-O62](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O62.md)
+([issue #2](https://github.com/Math-for-AI-Safety/MAIS/issues/2)).
+
+### The problem
+
+`Fits p h` (in `O62Upper.lean`): there are `u, v, w : Fin h → ZMod p → ℝ` with
+`∑ⱼ w j z · (u j x + v j y)² = [x + y = z]` for all `x, y, z : ZMod p`, i.e. a width-`h` quadratic network
+computes addition mod `p` exactly. `H_min(p)` is the least such `h`.
+
+### What is proved
+
+- `MAIS.O62LowerBound2.no_fit_general`: for every odd `p ≥ 7` (composite included) and `2h ≤ 3p + 1`,
+  `¬ Fits p h`; equivalently `hmin_ge_three_halves_plus_three`. Special cases `not_fits_nine_fourteen`,
+  `hmin_nine_ge_fifteen`, `not_fits_seven_eleven`.
+- `MAIS.O62Upper`: `fitsConst_combine_coprime` / `fitsConst_saving_add` (constant-bias fits on coprime divisors
+  share their bias unit), `fits_three_mul`, `fits_five_mul`, `fits_nine_sixteen`, `fits_fifteen_mul`,
+  `fits_fifteen_twentyseven`, `not_exactWidth_two_p_minus_two` (so `H_min(p) = 2p − 2` fails at `p = 15`),
+  `fits_105_of_fitsConst_seven`.
+- `MAIS.O62LowerBound2.hmin_nine_bracket : Fits 9 16 ∧ ¬ Fits 9 14`.
+
+### Provenance of the modules
+
+The lower bound extends Mitchell Owen's (`@magfrump`) Lean formalization of `H_min(5) = 8`, `H_min(7) = 12` and
+`H_min(p) ≥ (3p+1)/2`, posted on issue #2 as `mais-o62-followup-v2.zip`. Each file states its origin in its header.
+
+| File | Origin |
+| --- | --- |
+| `MAIS/O62/CMulRank.lean`, `TriRank.lean`, `LowerBound.lean` | Owen's `CMulRank`, `TriRank`, `O62LowerBound`, unchanged except for the namespace |
+| `MAIS/O62/Width8Sqrt5.lean` | Owen's `O62Width8Sqrt5` (`ℚ(√5)` width-8 fit at `p = 5`); `IsExactFit` defined in place instead of imported |
+| `MAIS/O62/FitTools.lean` | Owen's module, with primality replaced by the `GoodFreq` hypothesis |
+| `MAIS/O62/CaseAGen.lean` | Owen's `Hmin7CaseA` (Case A at `p = 7`), generalized to every odd `p ≥ 7` |
+| `MAIS/O62/TriStructGen.lean`, `LemmaSGen.lean` | Owen's `TriStruct`, `LemmaS` (verbatim portions retained), generalized from `n = 3` to every `n` |
+| `MAIS/O62/O62LowerBound2.lean` | Owen's `O62Hmin7` (`p = 7`): its translation layer (`section Translate`) and main argument, generalized to every odd `p ≥ 7` and bridged to `Fits` |
+| `MAIS/O62/O62Upper.lean` | new (uses `Width8Sqrt5` for `p = 5`) |
+
+All theorems depend only on `propext`, `Classical.choice`, `Quot.sound` (see `AXIOMS.md`); there is no `sorry` and
+no `native_decide`.
 
 ## Build
 

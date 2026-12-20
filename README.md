@@ -1,11 +1,21 @@
-# MAIS Lean: MAIS-O88 sign structure
+# MAIS Lean
 
-Lean 4 / Mathlib formalization accompanying the partial-progress post for
+Lean 4 / Mathlib formalizations accompanying posts on open problems of
+[Math-for-AI-Safety/MAIS](https://github.com/Math-for-AI-Safety/MAIS). Each result has its own module under `MAIS/`.
+
+| Problem | Module | Main theorems |
+| --- | --- | --- |
+| [MAIS-O88](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O88.md) (issue #89) | `MAIS/O88/CoinSign.lean` | `MAIS.CoinSign.*` |
+| [Issue #18](https://github.com/Math-for-AI-Safety/MAIS/issues/18) (stochastic vs deterministic natural latents) | `MAIS/Issue18/LatentWitness.lean` | `LatentWitness.five_state`, `LatentWitness.refute` |
+
+## MAIS-O88: sign structure
+
+Formalization accompanying the partial-progress post for
 [MAIS-O88](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O88.md)
 ([MAIS-A8, Problem 6.3](https://github.com/Math-for-AI-Safety/MAIS/blob/main/agendas/A8/MAIS-A8.tex)),
 posted as [issue #89](https://github.com/Math-for-AI-Safety/MAIS/issues/89).
 
-## What MAIS-O88 asks
+### What MAIS-O88 asks
 
 Setting: the coin line `{0,…,L}` with player position `p` and coin position `c`; the coin is at the right end
 in all but an `ε`-fraction of episodes, and the return `J_ε(θ)` is the probability that an episode played by
@@ -22,7 +32,7 @@ Problem (MAIS-A8, Problem 6.3): for each `δ ∈ (0, 1/2)`, let `τ_δ = inf{k :
 as a function of `(ε, m, σ, L, δ, η)`, together with `P(τ_δ < ∞)`, and compare their shapes with the
 empirical diversity curves of Langosco et al. See the problem statement for the precise model.
 
-## What `MAIS/O88/CoinSign.lean` proves
+### What `MAIS/O88/CoinSign.lean` proves
 
 For every length `L`, diversity `0 ≤ ε ≤ 1`, step `η ≥ 0` and width `m`:
 
@@ -41,7 +51,7 @@ For every length `L`, diversity `0 ≤ ε ≤ 1`, step `η ≥ 0` and width `m`:
 All theorems depend only on `propext`, `Classical.choice`, `Quot.sound` (see `AXIOMS.md`); there
 is no `sorry`.
 
-## Proof note
+### Proof note
 
 `O88/PROOF_NOTE.md` is the paper proof of Theorem W (issue #89, section 1): at fixed positive diversity the
 wide-network limit of `P(τ_δ = 0)` and of the probe-positive part is an explicit Gaussian functional, and
@@ -49,7 +59,7 @@ training for `exp(o(√m))` steps does not change the first competent policy. It
 misses", proves that the permanent-miss test used by `atlas.py` is sound. The note is not machine-checked; it uses
 the Lean theorems above where they apply and cites them by name.
 
-## Scripts and data (numerical claims of issue #89)
+### Scripts and data (numerical claims of issue #89)
 
 Everything is under `O88/`. Python 3.12 (tested with 3.12.3), `numpy` (`O88/requirements.txt`; tested with
 1.26.4), and `gcc` (the C simulator `scripts/coinc.c` is compiled automatically on first use). Run every
@@ -102,6 +112,38 @@ python O88/scripts/c5_long.py
 
 The committed files in `O88/data/` are the outputs of exactly these commands (regenerating them gives byte-identical
 JSON on the machine above). The largest is 215 KB.
+
+## Issue #18: zero stochastic cost, positive deterministic cost
+
+Formalization of the five-state counterexample in the reply to
+[issue #18](https://github.com/Math-for-AI-Safety/MAIS/issues/18) ("(∃ Stochastic Natural Latent) Implies
+(∃ Deterministic Natural Latent)?").
+
+### What issue #18 asks
+
+For a finite law of `X = (X₁, …, Xₙ)` and `1 ≤ m < n`, with `TC(X | W) = ∑ᵢ H(Xᵢ | W) − H(X | W)`,
+`r^m_sto(Y) = max_{|D| = m} I(Y; X_D | X_{−D})` and `r^m_det(Z) = max_{|D| = m} H(Z | X_{−D})`, let
+`R^m_sto(ε)` and `R^m_det(ε)` be the infima of these redundancies over all finite auxiliaries (arbitrary couplings,
+arbitrary finite alphabets) with `TC ≤ ε`. The conjecture asks for `C = C(n, m) < ∞` with
+`R^m_det(ε + C R^m_sto(ε)) ≤ C R^m_sto(ε)` for every law and every `ε ≥ 0`.
+
+### What `MAIS/Issue18/LatentWitness.lean` proves
+
+Take `n = 3`, `m = 1` and the law `768, 128, 128, 128, 384` (over `1536`) on `000, 011, 101, 110, 111`.
+A finite auxiliary is a nonnegative table `q : Fin k → Fin 5 → ℝ` with the prescribed `X`-marginal (any finite
+alphabet can be relabelled as `Fin k`); `sep`, `soft`, `hard` are `TC(X | W)`, `r¹_sto(W)`, `r¹_det(W)` computed
+from the table in nats, and `rate r ε` is the infimum of `r` over all tables with `sep ≤ ε`. `witness` is the
+two-label stochastic latent with columns `(765, 0, 0, 0, 0)` and `(3, 128, 128, 128, 384)` (over `1536`).
+
+- `five_state`: `0 ≤ sep witness ∧ rate soft (sep witness) = 0 ∧ 0 < rate hard (sep witness)`.
+- `refute`: `∀ C : ℝ, ¬ ∀ ε : ℝ, 0 ≤ ε → rate hard (ε + C * rate soft ε) ≤ C * rate soft ε`.
+
+The proof splits a coupling into columns: every column has nonnegative total correlation, a column with mass
+`e ≤ 1/8` on `111` pays at least `e/4` in `H(W | X₋₁)`, and the heavy columns within budget form a compact set on
+which the total charge is positive (it vanishes only at two columns whose total correlation exceeds the budget,
+shown by exact integer comparisons). Both theorems depend only on `propext`, `Classical.choice`, `Quot.sound`
+(see `AXIOMS.md`); there is no `sorry` and no `native_decide`. The two-bit `(n, m) = (2, 1)` argument in the
+same reply is a paper proof and is not formalized here.
 
 ## Build
 

@@ -172,6 +172,9 @@ computes addition mod `p` exactly. `H_min(p)` is the least such `h`.
 
 The lower bound extends Mitchell Owen's (`@magfrump`) Lean formalization of `H_min(5) = 8`, `H_min(7) = 12` and
 `H_min(p) ≥ (3p+1)/2`, posted on issue #2 as `mais-o62-followup-v2.zip`. Each file states its origin in its header.
+Owen's code is used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), the licence of the MAIS repository,
+from [his comment on issue #2](https://github.com/Math-for-AI-Safety/MAIS/issues/2#issuecomment-6226221666); the table below
+lists what was changed in each file.
 
 | File | Origin |
 | --- | --- |

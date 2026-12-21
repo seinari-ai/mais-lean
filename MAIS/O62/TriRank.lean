@@ -2,6 +2,8 @@
 Adapted from Mitchell Owen's Lean 4 formalization of `H_min(5) = 8`, `H_min(7) = 12` and `H_min(p) ≥ (3p+1)/2`
 (MAIS issue #2, attachment `mais-o62-followup-v2.zip`), module `Philos.MAIS.O62.TriRank`.
 Changes: namespace `Philos.MAIS` renamed to `MAIS`.
+Owen's code is used under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), the licence of the MAIS
+repository, from https://github.com/Math-for-AI-Safety/MAIS/issues/2#issuecomment-6226221666.
 References in the comments below to blueprint, hand-proof, spike or experiment files are to that project.
 -/
 /-

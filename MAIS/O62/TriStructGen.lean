@@ -5,6 +5,8 @@ Contains verbatim portions of Owen's code (about a quarter of the lines, includi
 renamed to `MAIS.O62.TriStructGen`. Changes and additions (Talya Klinger): `L0`, `Z2split` and `LH` generalized
 from `n = 3` to `L0_gen` (any finite block type `κ` with `Fintype.card κ ≥ 2`, by induction on `Fintype.card κ`)
 and `Z2split_gen`, `LH_gen` (over `Fin n`, `n ≥ 3`).
+Owen's code is used under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), the licence of the MAIS
+repository, from https://github.com/Math-for-AI-Safety/MAIS/issues/2#issuecomment-6226221666.
 References in the comments below to blueprint, hand-proof, spike or experiment files are to that project.
 -/
 /-

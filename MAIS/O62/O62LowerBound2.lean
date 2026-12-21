@@ -10,6 +10,8 @@ generalized to every odd `p ≥ 7` (`caseB_false_gen`, `no_fit_3n_plus_2`, `no_f
 `GoodFreq`, `CaseAGen` and `LemmaSGen`; new: `section GoodFreqFacts`, the bridge `isExactFitP_of_fits` to
 `MAIS.O62Upper.Fits`, and the corollaries `no_fit_general`, `hmin_ge_three_halves_plus_three`,
 `not_fits_nine_fourteen`, `hmin_nine_ge_fifteen`, `hmin_nine_bracket`, `not_fits_seven_eleven`.
+Owen's code is used under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), the licence of the MAIS
+repository, from https://github.com/Math-for-AI-Safety/MAIS/issues/2#issuecomment-6226221666.
 References in the comments below to blueprint, hand-proof, spike or experiment files are to that project.
 -/
 /-

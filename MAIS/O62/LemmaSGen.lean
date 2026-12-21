@@ -4,6 +4,8 @@ Adapted from Mitchell Owen's Lean 4 formalization of `H_min(5) = 8`, `H_min(7) =
 Contains verbatim portions of Owen's code (about 37% of the lines), with the namespace renamed to
 `MAIS.O62.LemmaSGen`. Changes and additions (Talya Klinger): Lemma S generalized from `n = 3` to every `n ≥ 3`
 with at most one excluded ("bad") coordinate (`lemmaS_allGood`, `lemmaS_good`).
+Owen's code is used under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), the licence of the MAIS
+repository, from https://github.com/Math-for-AI-Safety/MAIS/issues/2#issuecomment-6226221666.
 References in the comments below to blueprint, hand-proof, spike or experiment files are to that project.
 -/
 /-

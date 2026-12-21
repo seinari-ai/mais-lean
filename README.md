@@ -11,6 +11,7 @@ result has its own module under `MAIS/`.
 | [MAIS-O62](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O62.md) (issue #2) | `MAIS/O62/*.lean` | `MAIS.O62LowerBound2.no_fit_general`, `MAIS.O62Upper.*` |
 | Natural latents, binary constant `C₂` ([stochastic-to-deterministic-latents](https://github.com/AlexisOlson/stochastic-to-deterministic-latents)) | `MAIS/Latents/LatentBinaryLower.lean` | `MAIS.LatentBinaryLower.binary_lower_bound_18176`, `sumBound_false_18176` |
 | [MAIS-O35](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O35.md) (issue #51) | `MAIS/O35/O35Exponent.lean`, `MAIS/O35/O35Scheduler.lean`, `MAIS/O35/RegretConstant.lean` | `MAIS.O35.*`, `MAIS.O35.RegretConstant.*` |
+| [MAIS-O90](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O90.md) | `MAIS/O90/NTKProbe.lean`, `MAIS/O90/KernelSVMAllL.lean` | `MAIS.O90.NTKProbe.*`, `MAIS.O90.KernelSVMAllL.*` |
 
 ## MAIS-O88: sign structure
 
@@ -290,6 +291,73 @@ QUICK=1 bash O35/scripts/run_sims.sh O35/data_quick   # reduced rerun (1/10 samp
 ```
 
 The slopes are fitted between n = 100 and 400 (d = 2) and n = 112 and 448 (d = 3). The pooled adaptive estimates have a relative standard error of roughly 7-9% at the largest n, so they agree with the exponents to about two digits; the reduced rerun reproduces the same rounded values but with larger noise (about 17%). Fixed-schedule slopes agree with E0(1)/d to the third decimal.
+
+## MAIS-O90: the coin-line probe
+
+For [MAIS-O90](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O90.md),
+we prove that at any positive diversity the two-layer ReLU NTK hard-margin SVM moves left at
+every unseen nonterminal state `(p, 0)` for every `L ≥ 4`. At the midpoint its unit-margin
+logit is below `−⌈L/2⌉/8`. The [proof note](O90/PROOF_NOTE.md) also gives distinct results
+for fixed-kernel logistic flow and discrete GD, and explains why the positive-diversity,
+long-time finite-width question remains open.
+
+- [`NTKProbe.lean`](MAIS/O90/NTKProbe.lean) checks the zero-diversity trajectory proof
+  (including `S_unbounded`, `probe_tendsto_atTop` and `coin_line`) and the rescaling
+  `ntk_eq_std`. For the prior arguments see [#28](https://github.com/Math-for-AI-Safety/MAIS/issues/28)
+  and [#26](https://github.com/Math-for-AI-Safety/MAIS/issues/26) by @26david26, comment 1 on #28
+  by @tdupu, and the finite-decision result in [#72](https://github.com/Math-for-AI-Safety/MAIS/issues/72).
+- [`KernelSVMAllL.lean`](MAIS/O90/KernelSVMAllL.lean) checks the Gaussian orthant probability,
+  the abstract margin inequality, separator arithmetic, bounds on the differentiated expressions,
+  three expanded kernel sums and the concluding scalar implication. The probability limits and
+  the application of these inequalities to the RKHS are paper proofs. See [axioms](AXIOMS.md#mais-o90).
+
+### Reproduce the O90 calculations
+
+Run from the repository root, without Python's `-O` flag. The first command uses only the
+standard library. The SVM and LP scripts use NumPy and SciPy; the interval KKT checks also
+require mpmath. The JSON files under [`O90/data`](O90/data) contain the reported results.
+
+```sh
+python3 O90/scripts/verify_o90.py
+python3 O90/scripts/svm.py full 8
+python3 O90/scripts/certify_svm.py 4 8 --min-dps 60
+python3 O90/scripts/f1_margin.py 4
+```
+
+For the full interval and LP runs (much slower), write new results separately:
+
+```sh
+mkdir -p O90/rerun
+python3 O90/scripts/certify_svm.py 4 40 O90/rerun/svm_certified_L4_40.json
+python3 O90/scripts/certify_svm.py 41 64 O90/rerun/svm_certified_L41_64.json
+python3 O90/scripts/certify_svm.py 4 29 O90/rerun/svm_certified_60dps_L4_29.json --min-dps 60
+python3 O90/scripts/f1_margin.py 8 --output O90/rerun/f1_margin_L4_8.json
+```
+
+The interval script now reports the working precision and extra eight-decimal fields in addition
+to the historical summaries. The file `f1_margin_L4_12.json` contains only the five completed
+lengths 4 through 8. Column generation uses a local search; its reported dual score is not a
+rigorous bound over all directions.
+
+The simulation takes `OUT L eps eta B kmax widths [seed]`. It uses PyTorch (CUDA when
+available), or NumPy and SciPy for small CPU checks if PyTorch is absent. The reported runs
+used PyTorch on a GPU with seed 0 and float64. Different random-number generators and devices
+need not give identical samples. For a small test, run:
+
+```sh
+python3 O90/scripts/ntk_sim.py smoke.json 4 0.25 0.2 16 1000 1,4,16
+```
+
+The full runs below are GPU-scale. Each includes fixed-kernel GD from a Gaussian initialization.
+
+```sh
+mkdir -p O90/rerun
+for eps in 1 0.25 0.05; do
+  python3 O90/scripts/ntk_sim.py "O90/rerun/sim_L4_e${eps}.json" 4 "$eps" 0.2 2048 1000000 1,2,4,8,16,64,256,1024,4096
+done
+python3 O90/scripts/ntk_sim.py O90/rerun/sim_L8_e0.25.json 8 0.25 0.05 2048 1000000 1,2,4,8,16,64,256,1024
+python3 O90/scripts/ntk_sim.py O90/rerun/sim_L4_e0.json 4 0 0.2 2048 100000 1,2,4,8,16,64,256
+```
 
 ## Build
 

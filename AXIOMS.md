@@ -73,3 +73,26 @@ variables, `haveI` → `have` style suggestions, one unused `norm_num`); none af
 'MAIS.LatentBinaryLower.binary_lower_bound_18176' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MAIS.LatentBinaryLower.sumBound_false_18176' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## MAIS-O35
+
+`MAIS/O35/O35Exponent.lean`, `MAIS/O35/O35Scheduler.lean`, `MAIS/O35/RegretConstant.lean`: 0 errors, 0 warnings,
+0 `sorry`, no `native_decide`.
+
+```
+'MAIS.O35.variational_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O35.E0_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O35.E0_eq_at_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O35.E0_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O35.fair_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O35.fairPow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O35.E0_lt_shannon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O35.E0_one_lt_half_chernoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O35.E0_third_lt_half_chernoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O35.timeshare_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O35.scheduler_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O35.scheduler_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O35.RegretConstant.affine_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O35.RegretConstant.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O35.RegretConstant.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

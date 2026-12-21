@@ -10,6 +10,7 @@ result has its own module under `MAIS/`.
 | [Issue #18](https://github.com/Math-for-AI-Safety/MAIS/issues/18) (stochastic vs deterministic natural latents) | `MAIS/Issue18/LatentWitness.lean` | `LatentWitness.five_state`, `LatentWitness.refute` |
 | [MAIS-O62](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O62.md) (issue #2) | `MAIS/O62/*.lean` | `MAIS.O62LowerBound2.no_fit_general`, `MAIS.O62Upper.*` |
 | Natural latents, binary constant `C₂` ([stochastic-to-deterministic-latents](https://github.com/AlexisOlson/stochastic-to-deterministic-latents)) | `MAIS/Latents/LatentBinaryLower.lean` | `MAIS.LatentBinaryLower.binary_lower_bound_18176`, `sumBound_false_18176` |
+| [MAIS-O35](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O35.md) (issue #51) | `MAIS/O35/O35Exponent.lean`, `MAIS/O35/O35Scheduler.lean`, `MAIS/O35/RegretConstant.lean` | `MAIS.O35.*`, `MAIS.O35.RegretConstant.*` |
 
 ## MAIS-O88: sign structure
 
@@ -222,6 +223,73 @@ Since the code may depend on the whole law (including the latent), the negation 
 which the code is chosen first. All logarithm inequalities are proved from the enclosure
 `2u + (2/3)u³ ≤ log((1+u)/(1−u)) ≤ 2u + (2/3)u³/(1−u²)` and prime decompositions; there is no `sorry` and no
 `native_decide`, and the theorems depend only on `propext`, `Classical.choice`, `Quot.sound` (see `AXIOMS.md`).
+
+## MAIS-O35: the noisy error exponent and the regret floor
+
+Formalization accompanying the post on [MAIS-O35](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O35.md)
+([issue #51](https://github.com/Math-for-AI-Safety/MAIS/issues/51)). Natural logarithms; `z` is the flip
+probability, `ρ ≥ 0`, `α = 1/(1+ρ)`, `E0 ρ z = ρ log 2 − (1+ρ) log(z^α + (1−z)^α)`, so the three-parameter
+exponent is `E0 (1/3) z`.
+
+### What `MAIS/O35/O35Exponent.lean` and `MAIS/O35/O35Scheduler.lean` prove
+
+- `variational_identity`, `E0_le`, `E0_eq_at_tilt`: `E0 ρ z = min_q [D(q‖z) + ρ (log 2 − h(q))]`, attained at
+  `q = tilt ρ z = z^α / (z^α + (1−z)^α)`.
+- `E0_mono`: `E0 ρ₁ z ≤ E0 ρ₂ z` for `0 ≤ ρ₁ ≤ ρ₂`.
+- `fair_average`: `((2(1−z))^α + (2z)^α)/2 = exp(−α · E0 ρ z)`.
+- `fairPow_eq`: for every adaptive tree of yes/no questions of depth `n` over a finite parameter set, the
+  fair-answer average of `∑ f^α` at the leaves (`f` the transcript likelihood relative to fair bits) equals
+  `(((2(1−z))^α + (2z)^α)/2)^n · ∑ f^α`.
+- `E0_lt_shannon`: `E0 ρ z < ρ (log 2 − h(z))` for `ρ > 0`, `z ≠ 1/2`.
+- `E0_one_lt_half_chernoff`, `E0_third_lt_half_chernoff`: `E0 1 z < D/2` and `E0 (1/3) z < D/2`
+  for `z ≠ 1/2`, with `D = −log(2√(z(1−z)))`.
+- `timeshare_lt`: `E0 1 z / 3 < E0 (1/3) z`.
+- `scheduler_bound`, `scheduler_tight` (`O35Scheduler.lean`): the width-equalising scheduler cost
+  `(1 + ∑ᵢ D(qᵢ‖z)/C(qᵢ)) / ∑ᵢ 1/C(qᵢ)` is never below `E0 (1/3) z`, with equality at `qᵢ = tilt (1/3) z`.
+
+### What `MAIS/O35/RegretConstant.lean` proves
+
+Scalar certificates for the exact regret floor `7δ/(4(1+δ)²)` on the parity box (proof note, Section 10.2).
+For two child probabilities `b·s² < b` with `0 < s < 1`:
+
+- `affine_bound`: every affine gap that is at least `−1` at probability zero and takes the values `−x < 0 < y`
+  at the two probabilities has overlap threshold `x·y/(x+y) ≤ (1−s)/(1+s)`.
+- `attain`: the mixture `w·(2p−1) − (1−w)` with `w = 1/(2bs)` (a threshold at the geometric mean) attains it.
+- `inverse`: `(1−s)/(1+s) ≤ δ` if and only if `(b − b·s²)/2 ≤ 2bδ/(1+δ)²`; at `b = 7/8` this is the floor.
+
+These are the finite-dimensional identities and inequalities used by the converse and attainment arguments and by
+the regret-floor computation; the measure-theoretic proofs themselves are not formalized here. All theorems
+depend only on `propext`, `Classical.choice`, `Quot.sound` (see `AXIOMS.md`); there is no `sorry`.
+
+### Proof note
+
+`O35/PROOF_NOTE.md` is the paper proof: the exact exponent `E0 (1/3) z` (converse and attainment), the extension
+to an unknown graph, a general utility and positive regret, the fixed-schedule theorem for coordinate pins, the
+exact regret floor on the parity box and the finite-budget laws on compact targets, and the exact finite-budget
+risk of the two-point problem from issue #51. It is not machine-checked beyond the theorems above, which it cites
+by name.
+
+### Scripts and data (simulation figures of the post)
+
+Numerical checks for the simulation figures quoted in the O35 post (noise level z = 0.1; adaptive coordinate pins vs. a fixed schedule, d = 2 and 3). Run everything from the repository root.
+
+| File | What it does |
+|---|---|
+| `O35/scripts/exponents.py` | Closed-form values: joint exponent E0(1/2) = 0.1400, E0(1/3) = 0.1017; fixed-schedule exponent E0(1)/2 = 0.1116, E0(1)/3 = 0.0744. Instant. |
+| `O35/scripts/pins.c` | Importance-sampled Bayes risk of noisy posterior-median search with coordinate cuts (max-norm loss). Schedule 0 = round robin, 1 = adaptive. |
+| `O35/scripts/run_sims.sh` | Compiles `pins.c` and regenerates all simulation outputs into a directory (default `O35/data_rerun`). |
+| `O35/scripts/analyze.py` | Pools runs and prints the log-risk slopes: adaptive 0.139 (d = 2) and 0.100 (d = 3); fixed schedule 0.112 and 0.074. Standard library only. |
+| `O35/data/*.txt` | Committed outputs of `run_sims.sh` (columns: n, weighted mean loss, standard error). |
+
+```
+python3 O35/scripts/exponents.py
+python3 O35/scripts/analyze.py                  # uses the committed data, instant
+bash O35/scripts/run_sims.sh                    # full rerun, about 4 minutes on one core (needs a C compiler)
+python3 O35/scripts/analyze.py O35/data_rerun
+QUICK=1 bash O35/scripts/run_sims.sh O35/data_quick   # reduced rerun (1/10 samples), about 25 seconds
+```
+
+The slopes are fitted between n = 100 and 400 (d = 2) and n = 112 and 448 (d = 3). The pooled adaptive estimates have a relative standard error of roughly 7-9% at the largest n, so they agree with the exponents to about two digits; the reduced rerun reproduces the same rounded values but with larger noise (about 17%). Fixed-schedule slopes agree with E0(1)/d to the third decimal.
 
 ## Build
 

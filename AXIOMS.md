@@ -63,3 +63,13 @@ variables, `haveI` → `have` style suggestions, one unused `norm_num`); none af
 'MAIS.O62.LowerBound.no_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MAIS.O62.Width8Sqrt5.exists_exact_fit_width8_sqrt5' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## Natural latents: binary lower bound
+
+`MAIS/Latents/LatentBinaryLower.lean`: 0 errors, 0 warnings, 0 `sorry`, no `native_decide`.
+
+```
+'MAIS.LatentBinaryLower.witness_ratio_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.LatentBinaryLower.binary_lower_bound_18176' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.LatentBinaryLower.sumBound_false_18176' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

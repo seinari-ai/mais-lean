@@ -1,13 +1,15 @@
 # MAIS Lean
 
 Lean 4 / Mathlib formalizations accompanying posts on open problems of
-[Math-for-AI-Safety/MAIS](https://github.com/Math-for-AI-Safety/MAIS). Each result has its own module under `MAIS/`.
+[Math-for-AI-Safety/MAIS](https://github.com/Math-for-AI-Safety/MAIS) and related natural-latent problems. Each
+result has its own module under `MAIS/`.
 
 | Problem | Module | Main theorems |
 | --- | --- | --- |
 | [MAIS-O88](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O88.md) (issue #89) | `MAIS/O88/CoinSign.lean` | `MAIS.CoinSign.*` |
 | [Issue #18](https://github.com/Math-for-AI-Safety/MAIS/issues/18) (stochastic vs deterministic natural latents) | `MAIS/Issue18/LatentWitness.lean` | `LatentWitness.five_state`, `LatentWitness.refute` |
 | [MAIS-O62](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O62.md) (issue #2) | `MAIS/O62/*.lean` | `MAIS.O62LowerBound2.no_fit_general`, `MAIS.O62Upper.*` |
+| Natural latents, binary constant `C₂` ([stochastic-to-deterministic-latents](https://github.com/AlexisOlson/stochastic-to-deterministic-latents)) | `MAIS/Latents/LatentBinaryLower.lean` | `MAIS.LatentBinaryLower.binary_lower_bound_18176`, `sumBound_false_18176` |
 
 ## MAIS-O88: sign structure
 
@@ -188,6 +190,38 @@ lists what was changed in each file.
 
 All theorems depend only on `propext`, `Classical.choice`, `Quot.sound` (see `AXIOMS.md`); there is no `sorry` and
 no `native_decide`.
+
+## Natural latents: certified binary lower bound `C₂ > 1.8176`
+
+Formalization accompanying the binary lower bound reported to
+[AlexisOlson/stochastic-to-deterministic-latents](https://github.com/AlexisOlson/stochastic-to-deterministic-latents)
+(open problem `BIN-C2`, `docs/open-problems.md` §2.1).
+
+### The problem
+
+For a finite joint law of `(X, Y)` and a finite stochastic latent `W`, the stochastic error is
+`I(X; Y | W) + I(W; X | Y) + I(W; Y | X)` and the deterministic error of a code `g(X, Y)` is
+`I(X; Y | g) + H(g | X) + H(g | Y)`. The sum-of-errors problem asks for the least `C` such that some
+deterministic code always has deterministic error at most `C` times the stochastic error; `C₂` is that constant
+on binary `2 × 2` laws.
+
+### What `MAIS/Latents/LatentBinaryLower.lean` proves
+
+`Joint a b` is a finite joint law of `(X, Y, W)` given on numbered atoms, with entropies in nats; `SumBound C`
+says that for every such law some code `g : Fin a × Fin b → Fin (a * b)` has deterministic error at most `C` times
+the stochastic error, and `BinarySumBound C` is its restriction to `a = b = 2`. The witness is the law
+`p = [[89, 11], [11, 89]] / 200` with the equiprobable two-label latent whose conditional tables are
+`[[169, 11], [11, 9]] / 200` and `[[9, 11], [11, 169]] / 200`.
+
+- `witness_ratio_gt`: every deterministic code on the witness has error greater than `18176/10000` times the
+  stochastic error.
+- `binary_lower_bound_18176 : ¬ BinarySumBound (18176 / 10000)`, i.e. `C₂ > 1.8176`.
+- `sumBound_false_18176 : ¬ SumBound (18176 / 10000)`.
+
+Since the code may depend on the whole law (including the latent), the negation also refutes every version in
+which the code is chosen first. All logarithm inequalities are proved from the enclosure
+`2u + (2/3)u³ ≤ log((1+u)/(1−u)) ≤ 2u + (2/3)u³/(1−u²)` and prime decompositions; there is no `sorry` and no
+`native_decide`, and the theorems depend only on `propext`, `Classical.choice`, `Quot.sound` (see `AXIOMS.md`).
 
 ## Build
 

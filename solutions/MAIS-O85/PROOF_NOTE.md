@@ -56,3 +56,9 @@ with equality if and only if $w = \widehat w$ (`hard_margin_unique_eq_proj`). Be
 ## Verification
 
 - Lean 4.33.0 file: `MaxMarginFeatureCriterion.lean` (compiled with `lake env lean --trust=0`, zero warnings, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`).
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#13](https://github.com/Math-for-AI-Safety/MAIS/issues/13) (`@kumino`, 2026-08-04): MAIS-O85: candidate complete solution — convex-hull projection criterion (candidate-solution).

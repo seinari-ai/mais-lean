@@ -19,3 +19,9 @@ lake env lean /path/to/MaisO75.lean
 # Numerical verification (requires numpy, scipy)
 python3 verify.py
 ```
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#73](https://github.com/Math-for-AI-Safety/MAIS/issues/73) (`@xiaohuang-6`, 2026-12-13): MAIS-O75: Candidate complete solution — exact exit time (b = 1), sharp spectral gap (a = 5/4), and degenerate-noise hitting law (progress/recorded).

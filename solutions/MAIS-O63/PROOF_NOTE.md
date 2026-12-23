@@ -377,3 +377,9 @@ To obtain not only $m_{\max}$ but the **entire multiplicity set** $M_{\min}(p, H
 - Pure-integer translation-free norm coercivity (`Q_tr_ge_coord_sq`), finite chamber ray/threshold/tie identities (`chamber_face`, `chamber_threshold_count`, `chamber_tie_count`, `p3_H5_chamber_params`), zero-cancellation for finite nonnegative volume sums (`nonnegative_finset_sum_asymptotic`), simultaneous-incidence finiteness (`finite_image_of_finite_incidence`), active-cell threshold equivalence (`stratumActive_iff_exists_ball`), exact piecewise-constant ball formula for every $R \ge R_p$ (`exact_ball_formula_from_thresholds`), gap-interval constancy (`active_strata_constant_between_thresholds`), open-threshold jump detection at $R = R_p$ (`open_threshold_at_Rp_causes_jump`), and full-$M_{\min}$ finite-$R$ stabilization (`finite_image_ball_stabilization_full`) of Theorem 5.
 
 Analytic manifolds (Constant Rank / Implicit Function Theorem), Minkowski's determinant inequality, characteristic-$p$ strong $F$-regularity to klt reduction (Ma–Schwede Theorem 7.9), inversion of adjunction / Kollár–Mori Theorem 5.50 / Ein–Mustaţă Theorem 1.1, Sylvester's law of inertia, and the Hermite–Sylvester companion-matrix trace-signature theorem are standard theorems applied with explicit hypotheses verified in this note, `MAIS_O63.lean`, and `verify_o63.py`.
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#22](https://github.com/Math-for-AI-Safety/MAIS/issues/22) (`@iris-garvy`, 2026-08-19): MAIS-O63 Part a (progress).

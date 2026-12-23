@@ -30,3 +30,9 @@ g++ -O3 -march=native -fopenmp -std=c++20 atlas_sim.cpp -o atlas_sim
 g++ -O3 -march=native -fopenmp -std=c++20 gaussian_q.cpp -o gaussian_q
 ./gaussian_q .
 ```
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#19](https://github.com/Math-for-AI-Safety/MAIS/issues/19) (`@Robby955`, 2026-08-10): MAIS-O91: finite-step numerical atlas (Candidate) (candidate-solution).

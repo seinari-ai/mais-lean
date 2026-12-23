@@ -12,3 +12,9 @@ From a Lean 4.33.0 Mathlib environment, with NumPy and SymPy available:
 lake env lean --trust=0 MAIS_O68.lean
 python3 verify_o68.py
 ```
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#42](https://github.com/Math-for-AI-Safety/MAIS/issues/42) (`@berczig`, 2026-10-04): MAIS-O68: Learning coefficient and multiplicity for single attention layer (candidate-solution).

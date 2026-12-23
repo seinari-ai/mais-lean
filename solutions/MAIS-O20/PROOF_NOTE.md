@@ -136,3 +136,9 @@ In an additive-shift Löb estimate, any use of $E$ at $M+L(k)$ must keep the ful
 **Auxiliary checks.** The script also checks 2,163 guard proofs in an order-extended Hilbert presentation, using the nine explicitly listed binary-order laws as additional axioms (`D` doubles, `E` doubles and adds one). They are elementary PA consequences by monotonicity and discreteness. These records include every definition, instantiation, reference and generalization. The sweep for $k_1=100$, $k=2^{7+j}$ checks all $0\le j\le2000$; the largest measured excess over numeral length plus one is 11,885 at 319, with values 11,173 at 500 and 8,060 at 2,000. The Lean `BinaryGuard` estimates concern a numerical expression with specified step costs. The 11 propositional examples in Python are incremental templates with open hypotheses where marked. Neither the order laws, sample lengths nor template prices are used as closed PA proofs in §§1–3.
 
 **Sources.** A. Critch, [A parametric, resource-bounded generalization of Löb's theorem](https://arxiv.org/abs/1602.04184), 2019; A. Critch, [Modal fixpoint cooperation without Löb's theorem](https://www.lesswrong.com/posts/2WpPRrqrFQa6n2x3W/), 2023, crediting James Payor; Barász et al., [Robust cooperation in the Prisoner's Dilemma](https://arxiv.org/abs/1401.5577), 2014.
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#54](https://github.com/Math-for-AI-Safety/MAIS/issues/54) (`@magfrump`, 2026-12-07): MAIS-O20: Progress including complete answer to lemma half (progress).

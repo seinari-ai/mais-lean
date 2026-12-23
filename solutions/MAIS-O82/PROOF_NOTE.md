@@ -48,3 +48,9 @@ $$\lim_{k \to \infty} q_0(k; m, \sigma, L, \eta) = \mathbb{P}\!\left(\bigcup_{k=
 ## Verification
 
 - Lean 4.33.0 file: `CoinLineTwoLayer.lean` (compiled with `lake env lean --trust=0`, zero warnings, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`).
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#26](https://github.com/Math-for-AI-Safety/MAIS/issues/26) (`@26david26`, 2026-08-24): MAIS-O82: candidate complete solution — the proxy wins at zero diversity, at every step size (candidate-solution).

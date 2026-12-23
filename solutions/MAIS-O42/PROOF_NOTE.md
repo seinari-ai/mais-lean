@@ -172,3 +172,9 @@ Conversely, any $(O W^\star \Pi, b^\star \mathbf{1})$ with $O \in \mathrm{O}(2)$
 | --- | --- | --- | --- |
 | Full end-to-end proof of Theorems 1 & 2 | `PentagonPacking.lean` | Lean 4.33.0 (`lake env lean --trust=0`) | Zero `sorry`, zero warnings, standard axioms only |
 | Symbolic identities, irreducibility, 2D Bernstein, $m=3..10$, 100-start BFGS | `verify_o42.py` | Python (`sympy`, `mpmath`, `numpy`, `scipy`) | 7/7 checks pass |
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#17](https://github.com/Math-for-AI-Safety/MAIS/issues/17) (`@26david26`, 2026-08-09): MAIS-O42: tentative candidate solution — pentagon optimality for the one-active-feature packing energy (candidate-solution).

@@ -51,3 +51,9 @@ nvcc -O3 -arch=sm_80 --shared -Xcompiler -fPIC code/sae_fused.cu -o libsae_fused
 python3 code/o43_runner.py --task ext_grid --gamma-tenths 5 --M 256 --lam-indices 3 --mode tf32 --batch-size 4096 --steps 50000 --out-json ext.json
 python3 code/o43_runner.py --task theory_curves --gamma-tenths 5 --out-json curves.json
 ```
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#34](https://github.com/Math-for-AI-Safety/MAIS/issues/34) (`@alexisdpc`, 2026-09-11): MAIS-O43: partial measurements, a dominant diffuse phase (no recovery, no merging) (progress).

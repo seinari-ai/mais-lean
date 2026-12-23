@@ -279,3 +279,9 @@ independent of $t$. The tail submeasure supported on $\mathcal F$ is thus exactl
 $$ \nu_{\mathcal F}([t,1])=2^{-2k}\left(1-\frac{k+2}{2^{k+1}}\right)\left(\frac4\pi\arccos\sqrt t\right)^k. $$
 
 At $t=1$ use continuity from above. This check works throughout $0\le S<1$ for $\sigma>0$. Equation (3) computes the full CDF without needing to subtract or identify this event first.
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#61](https://github.com/Math-for-AI-Safety/MAIS/issues/61) (`@nuodeng33`, 2026-12-10): MAIS-O50: an explicit component of the limiting alignment law (progress).

@@ -94,3 +94,9 @@ Therefore $P(t) \to -\infty$ as $t \to +\infty$ (`probe_logit_tendsto_atBot`), s
 ## Verification
 
 - Lean 4.33.0 file: `LinearPolicyGradientO87.lean` (compiled with `lake env lean --trust=0`, zero warnings, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` across all 14 exported theorems).
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#35](https://github.com/Math-for-AI-Safety/MAIS/issues/35) (`@Robby955`, 2026-09-13): MAIS-O87: candidate negative resolution — the probe logit is eventually negative at every positive diversity (candidate-solution).

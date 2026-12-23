@@ -13,3 +13,9 @@ Lean checks the inequalities listed in §5. The note proves the geometric and po
 lake env lean --trust=0 MAIS_O45.lean
 python3 -B verify_o45.py
 ```
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#62](https://github.com/Math-for-AI-Safety/MAIS/issues/62) (`@nuodeng33`, 2026-12-10): MAIS-O45: recovery transfer with more interpreter atoms than source features (candidate-solution).

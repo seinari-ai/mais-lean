@@ -82,3 +82,9 @@ Writing $\gamma_n = \frac{1}{2}\log t_n + \log\log t_n + D_n$:
 
 - Lean 4.33.0 file: `GaussianLocalization.lean` (compiled with `lake env lean --trust=0`, zero warnings, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`).
 - Independent 2D quadrature check across $t_n \in \{10^8, 10^{12}, 10^{16}\}$ and $s \in \{-2, 0, +2\}$ confirms the exact constant $R_s = 2^{-13/4}\Gamma(1/4) e^{-s/2}$ and transitional limit $(2 + R_s) / (4(1 + R_s))$.
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#10](https://github.com/Math-for-AI-Safety/MAIS/issues/10) (`@kumino`, 2026-08-04): MAIS-O69: candidate complete solution — sharp Gaussian-localization window for the idealized estimator (candidate-solution).

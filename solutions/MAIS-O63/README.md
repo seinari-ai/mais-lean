@@ -18,3 +18,9 @@ All 83 theorems and lemmas (81 public declarations audited via `#print axioms` p
 - **Intermediate-width submersion, sub-linear bending, & exact `(5, 10)` resolution (Theorems 3 & 3B):** `full_submersion_width_eq`, `s_star_ge_d_sub`, `ramp_le_ceiling`, `submersion_beats_ramp`, `p5_coker4_and_dc_u1u7_annihilate`, `p5_H10_cartier36_inv`, `p5_H10_discrepancy_ratio`, `p5_H10_exact_rlct_and_mult`.
 - **Exact `(3, 5)` multiplicity-2 witness, shifted-Morse uniformity, plateau refutation, & self-contained `W*_bal` sub-Fourier witness (Theorem 4):** `w4_p3_exact_fit`, `w4_p3_norm_sq_lt_wF`, `B0_w4_left_null`, `B0_w4_piv_inv`, `Jce_w4_piv_inv`, `w4_p3_Q_signature_2_2`, `morse_shifted_slice_upper`, `morse_shifted_slice_lower`, `lintegral_mult2_product_lower`, `lintegral_mult2_radial_upper`, `p3_H5_refutes_plateau_answer`, `sub_fourier_from_width_deficit`, `sub_fourier_from_width_deficit_ball`, `p5_width8_exact_fit`, `p5_width8_norm_sq_exact`, `p5_width8_norm_lt_R5`, `p5_width8_beats_fourier_and_U`.
 - **Self-contained finite sign-and-determinant chamber formula, `(3, 5)` 26-length specialization, open-threshold jump at `R_p`, & exact ball formula on `[R_p, ∞)` (Theorem 5):** `Q_tr_ge_coord_sq`, `chamber_face`, `chamber_threshold_count`, `chamber_tie_count`, `p3_H5_chamber_params`, `ncPair_mult_pos`, `nonnegative_finset_sum_asymptotic`, `finite_image_of_finite_incidence`, `stratumActive_iff_exists_ball`, `exact_ball_formula_from_thresholds`, `active_strata_constant_between_thresholds`, `open_threshold_at_Rp_causes_jump`, `finite_image_ball_stabilization_full`.
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#22](https://github.com/Math-for-AI-Safety/MAIS/issues/22) (`@iris-garvy`, 2026-08-19): MAIS-O63 Part a (progress).

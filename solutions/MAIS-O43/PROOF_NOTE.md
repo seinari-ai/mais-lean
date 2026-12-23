@@ -196,3 +196,9 @@ Replaying the last-step BF16 weights at penalties 0.20 and 0.50 gave 1.532193695
 | 1.0 | 0.2 | 1.498811944 | 1.498989641 | 1.498329201 | 1.498216166 | 0.0322% |
 
 The largest relative difference is about 0.509% at the smallest penalty. These short matched runs quantify precision sensitivity under their own batch schedule.
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#34](https://github.com/Math-for-AI-Safety/MAIS/issues/34) (`@alexisdpc`, 2026-09-11): MAIS-O43: partial measurements, a dominant diffuse phase (no recovery, no merging) (progress).

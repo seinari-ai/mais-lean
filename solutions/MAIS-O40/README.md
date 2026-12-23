@@ -35,3 +35,9 @@ python3 verify_o40.py
 # 2. Lean 4.33.0 kernel check (inside any Mathlib project on Lean 4.33.0)
 lake env lean --trust=0 MAIS_O40.lean
 ```
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#33](https://github.com/Math-for-AI-Safety/MAIS/issues/33) (`@26david26`, 2026-09-08): MAIS-O40: candidate complete solution — every global minimizer is a regular pentagon for all sufficiently small activation probability (candidate-solution; also see comment by @tdupu, 2026-12-21).

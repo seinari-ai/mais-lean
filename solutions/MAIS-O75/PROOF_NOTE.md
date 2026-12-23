@@ -384,4 +384,8 @@ Comparing Parts (a)–(b) and Part (c) yields a complete quantitative answer to 
   - *Part (b) 2D Q1-FEM & quadrature:* $\lambda_1(-\mathcal{L}_\varepsilon) / (C_*\varepsilon^{5/4})$ approaches $1$ smoothly ($1.0272 \to 1.0162 \to 1.0096 \to 1.0056$ for $\varepsilon = 10^{-3} \to 10^{-6}$); odd-$x$ eigenvalue $\lambda_2/\varepsilon \to 0.4964 \to 0.5000$; $(Z_\varepsilon/(C_0\varepsilon^{1/4}) - 1)/\sqrt{\varepsilon} = -0.07691$ at $\varepsilon = 10^{-4}$ vs exact $C_1/C_0 = -0.07722$.
   - *Part (c) Milstein Monte Carlo ($40{,}000$ paths, $\varepsilon = 10^{-4}$):* named start variance $0.7508$ (pred $0.7500$); interior $V$ $(0.5, 0.2)$ variance $5.312$ (pred $5.372$); interior $H$ $(0.4, 0.5)$ variance $0.4250$ (pred $0.4214$); separatrix crossover $P(V) = 0.0461, 0.5075, 0.8072, 0.9557$ (pred $0.0449, 0.5000, 0.8019, 0.9551$) with $c=0$ corner-scale ratio $1.4307$ (pred $\sqrt{2} = 1.4142$); parabolic corner $P(V) = 0.0077, 0.3830, 0.7192, 0.8324, 0.3600$ (pred $0.0080$ at finite $\varepsilon$, $0.3829, 0.7217, 0.8400, 0.3558$); cell center quantiles $[0.388, 0.850, 1.592, 2.709]$ vs $|Z_1|/\sqrt{|Z_2|}$ quantiles $[0.392, 0.857, 1.608, 2.772]$.
 
+## Related prior MAIS threads
 
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#73](https://github.com/Math-for-AI-Safety/MAIS/issues/73) (`@xiaohuang-6`, 2026-12-13): MAIS-O75: Candidate complete solution — exact exit time (b = 1), sharp spectral gap (a = 5/4), and degenerate-noise hitting law (progress/recorded).

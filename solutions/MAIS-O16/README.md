@@ -19,3 +19,10 @@ python3 -B verify_pabin.py
 ```
 
 `ExpansionAndPBL.lean` checks the character counts, symbolic proof checker, constructor equations, proof witnesses and threshold. The final theorem is uniform in the base proof validator and substitution function. `PAbinChecker.lean` checks the actual PA comparison derivation and its graph and length. `verify_pabin.py` replays the physical certificates and negative tests with Python 3.10 or later. The general elaboration into PA, the syntax of the full Hilbert calculus and the programming-language interpretation are in the note.
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#23](https://github.com/Math-for-AI-Safety/MAIS/issues/23) (`@jackringel`, 2026-08-21): MAIS-O16 / MAIS-A1 Problem 4.8: preliminary empirical code (progress).
+- [Math-for-AI-Safety/MAIS#56](https://github.com/Math-for-AI-Safety/MAIS/issues/56) (`@ColombanD`, 2026-12-08): MAIS-O16: the expansion bound and a finite threshold, machine-checked in a neighbouring system (progress).

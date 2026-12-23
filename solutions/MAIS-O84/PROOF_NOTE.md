@@ -210,3 +210,9 @@ Numerical values from `verify_o84.py`:
 `MAIS_O84.lean` checks algebraic and probabilistic steps, including the discrete potential and projection bounds, rescaling, the initial tail and the positive-mass box. Its origin-block determinant lemmas give an additional small-step check. The limit and stopping arguments of Theorem 1 and the general history integral of Theorem 2 are proved in this note. The 17 bundled axiom queries report `propext`, `Classical.choice` and `Quot.sound`.
 
 `verify_o84.py` evaluates rational coefficients, compares sample discrete trajectories and a rescaled flow, and computes solid angles with ball arithmetic. Its other numerical examples are auxiliary calculations; neither theorem uses a width limit or an approximation to the network dynamics.
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#16](https://github.com/Math-for-AI-Safety/MAIS/issues/16) (`@26david26`, 2026-08-07): MAIS-O84 / Problem 7.2: candidate solution of the linear crossover exponent (candidate-solution).

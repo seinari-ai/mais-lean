@@ -279,3 +279,9 @@ contains each next endpoint by the integral formula for the exact step. Restart 
 ## 8. Verification scope
 
 The accompanying Lean sources verify finite identities and inequalities. In particular `quad_four_subset_witnesses` checks the four quadratic examples, `chamber_cut` and `formal_balance_outside_cut` check the block obstruction, and `sign_branch_forces` checks the scalar forces in (11). The analytic and measure-theoretic arguments are given above. `verify_o55.py` independently checks the subgroup gradient identities and scores, enumerates the four-gate patterns, and includes supplementary examples and numerical diagnostics described in the guide.
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#66](https://github.com/Math-for-AI-Safety/MAIS/issues/66) (`@nuodeng33`, 2026-12-10): MAIS-O55: an active mixed shrinking basin and the support of the quadratic law (progress).

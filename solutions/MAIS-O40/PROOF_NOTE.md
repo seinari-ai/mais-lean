@@ -308,5 +308,8 @@ For any regular pentagon $\mathrm{pent}(a, b)$ ($a \ge 0, b \in \mathbb{R}$), di
 | Quantitative $p_0 = 10^{-9}$ stability + Fubini perturbation | Analytical derivation in Section 5 | Complete exact rational (`verify_o40.py` §4) |
 | Proper-subinterval obstruction ($p = 2/5, 3/10$) | Exact $4{+}1$ loss (`sq4_plus_1_exact_loss`) | Complete exact integer B&B (`verify_o40.py` §5) |
 
+## Related prior MAIS threads
 
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
 
+- [Math-for-AI-Safety/MAIS#33](https://github.com/Math-for-AI-Safety/MAIS/issues/33) (`@26david26`, 2026-09-08): MAIS-O40: candidate complete solution — every global minimizer is a regular pentagon for all sufficiently small activation probability (candidate-solution; also see comment by @tdupu, 2026-12-21).

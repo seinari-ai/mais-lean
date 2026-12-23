@@ -127,3 +127,9 @@ Fix $(m, n, S, \lambda, \alpha) = \bigl(2, 1, \frac{1}{20}, 1, \frac{19}{10}\big
 ## 5. Verification scope
 
 The Lean file checks weak duality, the scalar projection, the high-penalty obstruction, the matching sign conversion, the transfer inequalities and the exact witness arithmetic. The projection decomposition, integration, quantifier elimination, expectation and attainment arguments are mathematical proofs above. The companion script checks exact examples of projection and the transfer constants.
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#62](https://github.com/Math-for-AI-Safety/MAIS/issues/62) (`@nuodeng33`, 2026-12-10): MAIS-O45: recovery transfer with more interpreter atoms than source features (candidate-solution).

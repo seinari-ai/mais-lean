@@ -22,3 +22,9 @@ lake env lean --trust=0 O50.lean
 g++ -std=c++17 -O3 -fopenmp verify_o50.cpp -o verify_o50
 ./verify_o50
 ```
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#61](https://github.com/Math-for-AI-Safety/MAIS/issues/61) (`@nuodeng33`, 2026-12-10): MAIS-O50: an explicit component of the limiting alignment law (progress).

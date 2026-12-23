@@ -253,3 +253,9 @@ For instance $m=1/12$, $V=13/192$, $a_0=m+(7/8)^4/384$, $b_0=m+V-(7/8)^3/16-(7/8
 ## Verification scope
 
 `O51.lean` checks 32 named algebraic results, including the kernel junctions, conditional inequalities, bias identity, tilt obstruction, large-penalty comparison, scale elimination, row sign equivalence, and the factorization and boundary polynomial in (8). The analytic arguments, exhaustive sign construction and phase theorem are proved in this note. `verify_o51.cpp` supplies the rational box certificates for the $S=1/2$ example and checks the $S=3/4$ witness. Neither a floating-point optimizer nor a sampled phase plot enters the proof.
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#65](https://github.com/Math-for-AI-Safety/MAIS/issues/65) (`@nuodeng33`, 2026-12-10): MAIS-O51: a pure-storage region strictly below the weighted variance bound (candidate-solution).

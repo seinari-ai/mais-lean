@@ -24,3 +24,9 @@ python3 verify_o42.py
 ```
 
 All eight top-level theorems printed at the bottom of `PentagonPacking.lean` depend only on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry` and zero warnings.
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#17](https://github.com/Math-for-AI-Safety/MAIS/issues/17) (`@26david26`, 2026-08-09): MAIS-O42: tentative candidate solution — pentagon optimality for the one-active-feature packing energy (candidate-solution).

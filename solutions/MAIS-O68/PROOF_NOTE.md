@@ -333,3 +333,9 @@ Format: $r=e-k:(\Lambda^{\rm lin},M^{\rm lin})$. The saturation column gives the
 | $(5, 4)$ | $\frac{45}{2}$ | $7$ | $1:(20,1),\; 2:(\frac{41}{2},1),\; 3:(21,1),\; 4:(\frac{43}{2},1),\; 5:(22,2),\; 6:(\frac{89}{4},1),\; 7:(\frac{45}{2},2),\; 8:(\frac{45}{2},1)$ |
 
 The script checks all 95 displayed pairs by exact candidate enumeration and rank. The Lean file supplies additional algebraic certificates for selected minima and faces.
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#42](https://github.com/Math-for-AI-Safety/MAIS/issues/42) (`@berczig`, 2026-10-04): MAIS-O68: Learning coefficient and multiplicity for single attention layer (candidate-solution).

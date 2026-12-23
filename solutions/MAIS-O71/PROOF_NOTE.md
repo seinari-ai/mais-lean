@@ -71,3 +71,9 @@ Indeed the Gaussian integral over $(c,s,z)$ gives $O(n^{-3/2})$ and the allowed 
 ## 4. Verification scope
 
 `ReLUFreeEnergyO71.lean` checks the tent geometry (`tent_bump_jump_identities`, `tent_bump_zero_outside`, `tent_bump_l2_sq`), Gaussian integrals, the scalar overlap estimate and uniqueness of the volume pair. `mais_o71_refuted_for_all_H_ge_3` is an implication for abstract volume and tail functions. Sections 1–2 supply its hypotheses for $H=3$ by direct integration and probability bounds. The further cluster-weight inequalities in the file are arithmetic statements; this note makes no general collision-volume assumption. `verify_o71.py` checks component identities and numerical bounds.
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#49](https://github.com/Math-for-AI-Safety/MAIS/issues/49) (`@jwcodes12`, 2026-11-23): MAIS-O71: a Lean-checked three-unit ReLU counterexample and a fractional log log n correction (candidate-solution).

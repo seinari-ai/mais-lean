@@ -28,3 +28,9 @@ g++ -std=c++17 -O2 verify_o51.cpp -lgmpxx -lgmp -o verify_o51
 ```
 
 The program reports each certificate's box counts and ends with `All exact slice certificates passed.`
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#65](https://github.com/Math-for-AI-Safety/MAIS/issues/65) (`@nuodeng33`, 2026-12-10): MAIS-O51: a pure-storage region strictly below the weighted variance bound (candidate-solution).

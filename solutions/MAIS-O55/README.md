@@ -45,3 +45,9 @@ The following diagnostics illustrate other distributions. The covariance calcula
 | 0.050 | 0.55942 | 0.18621 | 0.18626 | 0.06811 |
 
 The one-neuron spherical ascent illustration takes 2,500 steps of size 0.06 from each of 2,000 starts, seed 42. The final scalar score bins near the sign value, between the two reference values, near the golden-ratio value and below 0.0001 have fractions 0.2075, 0.7730, 0.0090 and 0.0025. The other 16 starts fall outside those bins. These are finite-step scores. The fixed-tuple law formulas use neither simulation.
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#66](https://github.com/Math-for-AI-Safety/MAIS/issues/66) (`@nuodeng33`, 2026-12-10): MAIS-O55: an active mixed shrinking basin and the support of the quadratic law (progress).

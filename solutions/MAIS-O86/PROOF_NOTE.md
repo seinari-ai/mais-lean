@@ -44,3 +44,9 @@ Therefore $G$ is strictly positive definite. For the centered Gaussian vector $(
 ## Verification
 
 - Lean 4.33.0 file: `CoinLineTwoLayer.lean` (compiled with `lake env lean --trust=0`, zero warnings, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`).
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#28](https://github.com/Math-for-AI-Safety/MAIS/issues/28) (`@26david26`, 2026-08-25): MAIS-O86 candidate complete solution: the limit is 1, not the Gaussian process posterior Q(L) (candidate-solution).

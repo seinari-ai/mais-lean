@@ -235,3 +235,9 @@ All artifacts are self-contained and bit-reproducible from source:
 - `gaussian_q.cpp`: C++20/OpenMP 3-method Gaussian $Q(L)$ and finite-width prior $Q_m(L)$ solver.
 - `analyze_atlas.py`: Automated merger, structural invariant auditor, Fisher-Holm / McNemar-Holm multiplicity tester, and summary table generator.
 - Data CSVs: `atlas_full.csv` (44,352 rows), `atlas_diagnostics.csv` (1,584 paired cells), `atlas_ntk.csv` (1,260 rows), `gaussian_q.csv`, `gaussian_qm_prior.csv`, `deepdive_rl_island.csv`, `deepdive_rl_saturation.csv`, `deepdive_confirmatory.csv`.
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#19](https://github.com/Math-for-AI-Safety/MAIS/issues/19) (`@Robby955`, 2026-08-10): MAIS-O91: finite-step numerical atlas (Candidate) (candidate-solution).

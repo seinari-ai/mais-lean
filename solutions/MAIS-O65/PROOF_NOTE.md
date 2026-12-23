@@ -224,3 +224,9 @@ Each successive leading coefficient is a nonzero polynomial because the last one
 $$\det\bigl(N(u)N(u)^\top\bigr) \ge \det\bigl(N_{\mathrm{base}}^\top N_{\mathrm{base}}\bigr)\det\bigl(Q^\top N_{\mathrm{extra}} N_{\mathrm{extra}}^\top Q\bigr) \;\ge\; c_1 \det\bigl(Q^\top N_{\mathrm{extra}} N_{\mathrm{extra}}^\top Q\bigr).$$
 To see the first inequality retain the squared maximal minors containing every base column. In orthonormal coordinates adapted to the base span, each such minor factors into the base volume times a projected minor up to sign. Summing their squares gives the middle product by Cauchy–Binet again. Take a continuous local choice of $Q$.
 Partitioning the $s \ge (2p - 1)(p - 1)^2$ extra units into $K = 2p - 1$ disjoint blocks of $M' = (p - 1)^2$ units each, Step 2 (`local_plateau_exponent_lt_half`, `local_plateau_lt_global`) and Step 3 (with $e_1, \dots, e_{M'}$ chosen so $|\det[Q(u_{\mathrm{base}})^\top n(e_1) \cdots Q(u_{\mathrm{base}})^\top n(e_{M'})]| \ge c_0 / 2 > 0$ uniformly on $B_r(u^F)$) prove $\operatorname{Vol}(B_r(w^F_H) \cap \{K_1^{\mathrm{sq}} \le t\}) \le C t^{p^2(p-1)/2}$, certifying $(\lambda_{\mathrm{CE}}(w^{F,\beta}_H), m_{\mathrm{CE}}(w^{F,\beta}_H)) = (\frac{p^2(p-1)}{2}, 1)$ for every odd $p \ge 5$ and every $H \ge (2p - 1) + (2p - 1)(p - 1)^2 = (2p - 1)(p^2 - 2p + 2)$ (e.g., $H \ge 153$ at $p = 5$). $\square$
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#76](https://github.com/Math-for-AI-Safety/MAIS/issues/76) (`@shiyue-li`, 2026-12-14): [MAIS-A6 / MAIS-O65] Starter: Learning coefficients of modular addition via algebraic geometry (discussion).

@@ -49,3 +49,9 @@ $$\mathbb{P}_{\theta_0}\bigl(f_{\theta_k}(x^*) < 0\bigr) \;\le\; \mathbb{P}_{\th
 ## Verification
 
 - Lean 4.33.0 file: `CoinLineTwoLayer.lean` (compiled with `lake env lean --trust=0`, zero warnings, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`).
+
+## Related prior MAIS threads
+
+Per `MAINTAINING.md`, reviewers should read earlier overlapping threads alongside this bundle (priority follows posting date):
+
+- [Math-for-AI-Safety/MAIS#25](https://github.com/Math-for-AI-Safety/MAIS/issues/25) (`@26david26`, 2026-08-24): MAIS-O83: candidate negative resolution — no coin-lover in the standard family (candidate-solution).

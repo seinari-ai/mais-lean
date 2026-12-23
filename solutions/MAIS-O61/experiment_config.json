@@ -1,0 +1,44 @@
+{
+  "problem_id": "MAIS-O61",
+  "groups": ["C5", "S3"],
+  "activations": ["quadratic", "relu"],
+  "widths": [2, 8],
+  "weight_decay": [0.0, 0.0001, 0.01],
+  "init_scale_formula": "|G|^(-1/2)",
+  "optimizer": {
+    "name": "full_batch_adam",
+    "learning_rate": 0.001,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-8,
+    "relu_deriv_at_zero": 0.0
+  },
+  "stopping": {
+    "max_steps": 20000,
+    "relative_tolerance": 1e-7,
+    "stable_steps": 500,
+    "conventions": [
+      "strict: |L_{t}-L_{t-1}|/|L_{t-1}| < 1e-7 and ||theta_t-theta_{t-1}||/||theta_{t-1}|| < 1e-7",
+      "clamped: |L_{t}-L_{t-1}|/max(1,|L_{t-1}|) < 1e-7 and ||theta_t-theta_{t-1}||/max(1,||theta_{t-1}||) < 1e-7"
+    ]
+  },
+  "observables": {
+    "key_threshold_eps": 0.005,
+    "spectral_count_delta": 0.05,
+    "purity_delta": 0.05
+  },
+  "prescribed_pilot": {
+    "n_seeds": 100,
+    "seed_base": 20261221,
+    "seed_scheme": "NumPy PCG64 SeedSequence([seed_base, group_idx, act_idx, width, wd_idx, seed])"
+  },
+  "high_precision_extension": {
+    "n_seeds": 1000,
+    "seed_base": 20261222
+  },
+  "extended_horizon_extension": {
+    "n_seeds": 100,
+    "max_steps": 200000
+  },
+  "dtype": "float64"
+}

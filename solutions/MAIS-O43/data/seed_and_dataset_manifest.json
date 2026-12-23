@@ -1,0 +1,234 @@
+{
+  "master_seed": 20260805,
+  "seed_tree": {
+    "dictionary_Phi": [
+      0
+    ],
+    "pairing_permutation": [
+      1
+    ],
+    "train_dataset_per_gamma": [
+      2,
+      "gamma_tenths"
+    ],
+    "eval_dataset_per_gamma": [
+      3,
+      "gamma_tenths"
+    ],
+    "param_init": [
+      4,
+      "gamma_tenths",
+      "lam_idx",
+      "m_idx",
+      "init_idx"
+    ],
+    "bootstrap_analysis": [
+      5,
+      "gamma_tenths",
+      "lam_idx",
+      "m_idx"
+    ]
+  },
+  "datasets": [
+    {
+      "gamma": 0.0,
+      "gamma_tenths": 0,
+      "q_nested": 0,
+      "train_sha256": "570b299553908f7bba9199f1fca45ba90a74f7f97f3873d9191ac3b4d11982e2",
+      "eval_sha256": "b62ae1bdb5372ca786cb6422cfed503470073d5eba05b0db4da76d4e7468378c",
+      "d_true": 0.03124406933784485,
+      "E_x_l1": 11.992418765039577,
+      "E_y_l1": 26.988615036010742,
+      "E_y_l2_sq": 18.534339904785156,
+      "eval_files": [
+        "samples/eval_g0_0.npy"
+      ],
+      "train_files": [
+        "samples/train_g0_0.npy",
+        "samples/train_g0_1.npy"
+      ]
+    },
+    {
+      "gamma": 0.1,
+      "gamma_tenths": 1,
+      "q_nested": 12,
+      "train_sha256": "90c3a4ca0772df90566d389d158ffe6b798613eb90939811bf3b8899efa79181",
+      "eval_sha256": "07792a45d05a8ddbf6189fb46e73b455b737af3eacd1f2cfce473d34089fe257",
+      "d_true": 0.029794201254844666,
+      "E_x_l1": 11.44255280300471,
+      "E_y_l1": 26.367591857910156,
+      "E_y_l2_sq": 17.725059509277344,
+      "eval_files": [
+        "samples/eval_g1_0.npy"
+      ],
+      "train_files": [
+        "samples/train_g1_0.npy",
+        "samples/train_g1_1.npy"
+      ]
+    },
+    {
+      "gamma": 0.2,
+      "gamma_tenths": 2,
+      "q_nested": 25,
+      "train_sha256": "65382f9428f3cba99c9053c313b52fabb989b31461a3943c1dae6ee49a4d5c7d",
+      "eval_sha256": "d1ef81571c48aced56402653bf8728d2258b050ba51d2a6cb7fd4bd6f722b331",
+      "d_true": 0.028267472982406616,
+      "E_x_l1": 10.852907889725218,
+      "E_y_l1": 25.67112159729004,
+      "E_y_l2_sq": 16.84845733642578,
+      "eval_files": [
+        "samples/eval_g2_0.npy"
+      ],
+      "train_files": [
+        "samples/train_g2_0.npy",
+        "samples/train_g2_1.npy"
+      ]
+    },
+    {
+      "gamma": 0.3,
+      "gamma_tenths": 3,
+      "q_nested": 38,
+      "train_sha256": "744ab3345ea073032a02ffa5bad4cdf448a8e8892db15a8bb3e4f0fefcc57aa1",
+      "eval_sha256": "d85320d707149e3e7487582bc31d1e58167f71193079988e42cbc5c3ffb51a21",
+      "d_true": 0.02673184871673584,
+      "E_x_l1": 10.264288788585677,
+      "E_y_l1": 24.938232421875,
+      "E_y_l2_sq": 15.949776649475098,
+      "eval_files": [
+        "samples/eval_g3_0.npy"
+      ],
+      "train_files": [
+        "samples/train_g3_0.npy",
+        "samples/train_g3_1.npy"
+      ]
+    },
+    {
+      "gamma": 0.4,
+      "gamma_tenths": 4,
+      "q_nested": 51,
+      "train_sha256": "d919a8641138cf4eda14e280f0d037156d8a941d2d5edda4bcb04e91c79a1f4b",
+      "eval_sha256": "886811d544fdeca9be5bccdad31da03ced5096d27d536c75bbe9b2d91d7296b9",
+      "d_true": 0.025246530771255493,
+      "E_x_l1": 9.69493114148425,
+      "E_y_l1": 24.15566635131836,
+      "E_y_l2_sq": 15.002788543701172,
+      "eval_files": [
+        "samples/eval_g4_0.npy"
+      ],
+      "train_files": [
+        "samples/train_g4_0.npy",
+        "samples/train_g4_1.npy"
+      ]
+    },
+    {
+      "gamma": 0.5,
+      "gamma_tenths": 5,
+      "q_nested": 64,
+      "train_sha256": "919f087914be911e0ea050cfdef72ddc9ebc971f16c12cca0775804704a6e3fa",
+      "eval_sha256": "6700f481793f34db1d6e6d36c291c9bc36411f0f749069727631fbac1fcb4954",
+      "d_true": 0.023701980710029602,
+      "E_x_l1": 9.102812810955822,
+      "E_y_l1": 23.348155975341797,
+      "E_y_l2_sq": 14.072309494018555,
+      "eval_files": [
+        "samples/eval_g5_0.npy"
+      ],
+      "train_files": [
+        "samples/train_g5_0.npy",
+        "samples/train_g5_1.npy"
+      ]
+    },
+    {
+      "gamma": 0.6,
+      "gamma_tenths": 6,
+      "q_nested": 76,
+      "train_sha256": "86d6b60f1bf72d94476c43892e6f380a51e4e4817bcd42a03d655190e467c034",
+      "eval_sha256": "eb7bbaeea4beb6c215bcd97f546302b1795eeb494dc221a6e7b47518cd2ea8fd",
+      "d_true": 0.022273048758506775,
+      "E_x_l1": 8.552706386169817,
+      "E_y_l1": 22.57040023803711,
+      "E_y_l2_sq": 13.21135139465332,
+      "eval_files": [
+        "samples/eval_g6_0.npy"
+      ],
+      "train_files": [
+        "samples/train_g6_0.npy",
+        "samples/train_g6_1.npy"
+      ]
+    },
+    {
+      "gamma": 0.7,
+      "gamma_tenths": 7,
+      "q_nested": 89,
+      "train_sha256": "c7c667b34512d2c81333988b50d93af9087e02b0065482b8cd90ef47918bd5a6",
+      "eval_sha256": "a46774eccf46e74e7ae592368afd4befba8e9ca83f1c8604a74c7ff5db21311e",
+      "d_true": 0.0207233726978302,
+      "E_x_l1": 7.95835375827248,
+      "E_y_l1": 21.700746536254883,
+      "E_y_l2_sq": 12.289709091186523,
+      "eval_files": [
+        "samples/eval_g7_0.npy"
+      ],
+      "train_files": [
+        "samples/train_g7_0.npy",
+        "samples/train_g7_1.npy"
+      ]
+    },
+    {
+      "gamma": 0.8,
+      "gamma_tenths": 8,
+      "q_nested": 102,
+      "train_sha256": "b8de0c37b486262b60936c95616a03a8c86cfe3922e155a9f3a40d63b8dd5a76",
+      "eval_sha256": "bc541471f539de5a6d84641e101e3498fc30d1319c46b53ac38471536497ea4e",
+      "d_true": 0.019202619791030884,
+      "E_x_l1": 7.374452757247658,
+      "E_y_l1": 20.799114227294922,
+      "E_y_l2_sq": 11.369813919067383,
+      "eval_files": [
+        "samples/eval_g8_0.npy"
+      ],
+      "train_files": [
+        "samples/train_g8_0.npy",
+        "samples/train_g8_1.npy"
+      ]
+    },
+    {
+      "gamma": 0.9,
+      "gamma_tenths": 9,
+      "q_nested": 115,
+      "train_sha256": "349a7cc73e2dc0dfcd3acf7aaf2db115d8904c57e4b5924f36390e7369b41870",
+      "eval_sha256": "2ec7ffe168eb4aa999434a743722b94e196cb4d3eb6d47a9a67694854481fbef",
+      "d_true": 0.01763908565044403,
+      "E_x_l1": 6.772377083634206,
+      "E_y_l1": 19.88079833984375,
+      "E_y_l2_sq": 10.464912414550781,
+      "eval_files": [
+        "samples/eval_g9_0.npy"
+      ],
+      "train_files": [
+        "samples/train_g9_0.npy",
+        "samples/train_g9_1.npy"
+      ]
+    },
+    {
+      "gamma": 1.0,
+      "gamma_tenths": 10,
+      "q_nested": 128,
+      "train_sha256": "90cefd2fbd4a47397898ad56b01bae95695a35db03975782a89a147e3dbdc44f",
+      "eval_sha256": "f3213877cf9849898a5b461609f54ed9d9cfc541d3c10c01ac2a6a42b3bf7a9e",
+      "d_true": 0.016120731830596924,
+      "E_x_l1": 6.189593243669883,
+      "E_y_l1": 18.9057559967041,
+      "E_y_l2_sq": 9.557513236999512,
+      "eval_files": [
+        "samples/eval_g10_0.npy"
+      ],
+      "train_files": [
+        "samples/train_g10_0.npy",
+        "samples/train_g10_1.npy"
+      ]
+    }
+  ],
+  "phi_sha256": "b6fd4325505297e8a049dd768c38ffe03b0d8a77056eba3291ff9c532bbf77a7",
+  "permutation_sha256": "af075e0b7c4c81bd01ded63304ee3e8fe1be61ea4277db5301b44ac464343a77"
+}

@@ -2,7 +2,7 @@
 Adapted from Mitchell Owen's Lean 4 formalization of `H_min(5) = 8`, `H_min(7) = 12` and `H_min(p) ≥ (3p+1)/2`
 (MAIS issue #2, attachment `mais-o62-followup-v2.zip`), module `Philos.MAIS.O62.TriStruct`.
 Contains verbatim portions of Owen's code (about a quarter of the lines, including `LP`), with the namespace
-renamed to `MAIS.O62.TriStructGen`. Changes and additions (Talya Klinger): `L0`, `Z2split` and `LH` generalized
+renamed to `MAIS.O62.TriStructGen`. Changes and additions (modified by Seinari, Talya Klinger): `L0`, `Z2split` and `LH` generalized
 from `n = 3` to `L0_gen` (any finite block type `κ` with `Fintype.card κ ≥ 2`, by induction on `Fintype.card κ`)
 and `Z2split_gen`, `LH_gen` (over `Fin n`, `n ≥ 3`).
 Owen's code is used under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), the licence of the MAIS

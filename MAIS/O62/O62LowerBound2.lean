@@ -5,7 +5,7 @@ Adapted from Mitchell Owen's Lean 4 formalization of `H_min(5) = 8`, `H_min(7) =
 Retained from `O62Hmin7`, with the namespace renamed to `MAIS.O62LowerBound2`: the whole `section Translate`
 (`bfun_single`, `bfun_sgl`, `re_re_sum`, `sep4`, `sum_push`, `sum_re_weight`, `indep_of_caseB`,
 `pureAt_of_pure`, `live_of_comp`, `comp_of_active`, `spansDiag_of_CDec`) and the structure of the main argument.
-Changes and additions (Talya Klinger): Owen's `caseB_false`, `no_fit_eleven`, `no_fit_seven` (for `p = 7`) are
+Changes and additions (modified by Seinari, Talya Klinger): Owen's `caseB_false`, `no_fit_eleven`, `no_fit_seven` (for `p = 7`) are
 generalized to every odd `p ≥ 7` (`caseB_false_gen`, `no_fit_3n_plus_2`, `no_fit_general_exactFitP`) using
 `GoodFreq`, `CaseAGen` and `LemmaSGen`; new: `section GoodFreqFacts`, the bridge `isExactFitP_of_fits` to
 `MAIS.O62Upper.Fits`, and the corollaries `no_fit_general`, `hmin_ge_three_halves_plus_three`,

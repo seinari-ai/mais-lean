@@ -6,6 +6,8 @@ Candidate resolutions (`PROOF_NOTE.md`) and standalone Lean 4.33.0 (`--trust=0`,
 
 **Lean vs. prose/script coverage across the 83 bundles:** **10** end-to-end Lean closures (`O23, O24, O31, O33, O42, O48, O60, O62, O85, O89`), **4** partial-clause Lean closures with remaining clauses in prose/scripts (`O44, O46, O47, O57`), **66** bundles where Lean verifies named algebraic/combinatorial/geometric/analytic/conditional core lemmas while end-to-end assembly is in `PROOF_NOTE.md` and/or scripts, and **3** empirical/numerical-atlas bundles (`O43, O61, O91`) with Lean-proved structural theory. The exact split for each problem is listed in the **Verification Coverage** column below and in each bundle's `README.md`.
 
+**License:** The [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license ([`MAIS/O62/LICENSE`](MAIS/O62/LICENSE), [`solutions/MAIS-O62/LICENSE`](solutions/MAIS-O62/LICENSE)) covers **only** `MAIS/O62` and `solutions/MAIS-O62`; nothing else in this repository is licensed.
+
 ## Verification & Reproduction
 
 This repository pins `leanprover/lean4:v4.33.0` (`lean-toolchain`) and Mathlib v4.33.0 (`lakefile.toml`). Every `.lean` file under `solutions/` is standalone against Mathlib with zero `sorry`, zero `admit`, zero `native_decide`, and zero custom axioms. To replay any file from the repository root:
